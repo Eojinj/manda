@@ -1,0 +1,110 @@
+const mandalData = {
+    center: '',
+    topics: Array(8).fill(''),
+    details: Array(8).fill(null).map(() => Array(8).fill(''))
+};
+
+let currentTopicIndex = 0;
+
+function showStep(step) {
+    document.querySelectorAll('.step-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.step').forEach(v => v.classList.remove('active'));
+    document.getElementById(`step${step}`).classList.add('active');
+    document.getElementById(`step${step}-indicator`).classList.add('active');
+}
+
+function goToStep1() { showStep(1); }
+
+function goToStep2() {
+    if (!mandalData.center) {
+        alert('핵심 목표를 입력해주세요');
+        return;
+    }
+    showStep(2);
+    renderTopicButtons();
+    selectTopic(0);
+}
+
+function goToStep3() {
+    showStep(3);
+    renderFinalMandal();
+}
+
+/* STEP 1 */
+document.querySelectorAll('#step1 input').forEach(input => {
+    input.addEventListener('input', e => {
+        const idx = e.target.dataset.index;
+        if (idx === 'center') mandalData.center = e.target.value;
+        else mandalData.topics[idx] = e.target.value;
+    });
+});
+
+/* STEP 2 */
+function renderTopicButtons() {
+    const list = document.getElementById('topic-list');
+    list.innerHTML = '';
+    mandalData.topics.forEach((t, i) => {
+        if (!t) return;
+        const btn = document.createElement('div');
+        btn.className = 'topic-item';
+        btn.textContent = t;
+        btn.onclick = () => selectTopic(i);
+        list.appendChild(btn);
+    });
+}
+
+function selectTopic(i) {
+    currentTopicIndex = i;
+    document.getElementById('current-topic-title').textContent = mandalData.topics[i];
+    document.querySelector('[data-detail="center"]').value = mandalData.topics[i];
+
+    document.querySelectorAll('[data-detail]').forEach(input => {
+        if (input.dataset.detail !== 'center') {
+            input.value = mandalData.details[i][input.dataset.detail] || '';
+        }
+    });
+}
+
+document.querySelectorAll('#detail-grid input').forEach(input => {
+    input.addEventListener('input', e => {
+        if (e.target.dataset.detail !== 'center') {
+            mandalData.details[currentTopicIndex][e.target.dataset.detail] = e.target.value;
+        }
+    });
+});
+
+/* STEP 3 */
+function renderFinalMandal() {
+    const container = document.getElementById('final-mandal');
+    container.innerHTML = '';
+    const map = [0,1,2,3,-1,4,5,6,7];
+
+    for (let s = 0; s < 9; s++) {
+        const section = document.createElement('div');
+        section.className = 'mandal-section';
+        const topicIndex = map[s];
+        const centerSection = s === 4;
+
+        for (let c = 0; c < 9; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'mandal-cell';
+            const centerCell = c === 4;
+
+            if (centerSection && centerCell) {
+                cell.textContent = mandalData.center;
+                cell.classList.add('core');
+            } else if (centerSection) {
+                cell.textContent = mandalData.topics[map[c]] || '';
+                cell.classList.add('topic');
+            } else if (centerCell) {
+                cell.textContent = mandalData.topics[topicIndex] || '';
+                cell.classList.add('topic');
+            } else {
+                cell.textContent = mandalData.details[topicIndex]?.[map[c]] || '';
+            }
+
+            section.appendChild(cell);
+        }
+        container.appendChild(section);
+    }
+}

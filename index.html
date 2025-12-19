@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>만다라트 플래너</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header-section">
+        <h1>만다라트 플래너</h1>
+        <div class="step-indicator">
+            <div class="step active" id="step1-indicator">1. 목표 & 주제</div>
+            <div class="step" id="step2-indicator">2. 세부 계획</div>
+            <div class="step" id="step3-indicator">3. 완성!</div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- STEP 1 -->
+        <div id="step1" class="step-view active">
+            <div class="main-grid">
+                <div class="cell"><input data-index="0" placeholder="주제 1"></div>
+                <div class="cell"><input data-index="1" placeholder="주제 2"></div>
+                <div class="cell"><input data-index="2" placeholder="주제 3"></div>
+                <div class="cell"><input data-index="3" placeholder="주제 4"></div>
+                <div class="cell center"><input data-index="center" placeholder="핵심 목표"></div>
+                <div class="cell"><input data-index="4" placeholder="주제 5"></div>
+                <div class="cell"><input data-index="5" placeholder="주제 6"></div>
+                <div class="cell"><input data-index="6" placeholder="주제 7"></div>
+                <div class="cell"><input data-index="7" placeholder="주제 8"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="goToStep2()">다음 →</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="step-view detail-view">
+            <div class="detail-left">
+                <h2 id="current-topic-title">주제 선택</h2>
+                <div class="topic-list" id="topic-list"></div>
+            </div>
+
+            <div class="detail-right">
+                <div class="main-grid" id="detail-grid">
+                    <div class="cell"><input data-detail="0" placeholder="세부 1"></div>
+                    <div class="cell"><input data-detail="1" placeholder="세부 2"></div>
+                    <div class="cell"><input data-detail="2" placeholder="세부 3"></div>
+                    <div class="cell"><input data-detail="3" placeholder="세부 4"></div>
+                    <div class="cell center"><input data-detail="center" readonly></div>
+                    <div class="cell"><input data-detail="4" placeholder="세부 5"></div>
+                    <div class="cell"><input data-detail="5" placeholder="세부 6"></div>
+                    <div class="cell"><input data-detail="6" placeholder="세부 7"></div>
+                    <div class="cell"><input data-detail="7" placeholder="세부 8"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="goToStep1()">← 이전</button>
+                    <button class="btn btn-primary" onclick="goToStep3()">완성</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="step-view result-view">
+
+            <div class="mandal-wrapper">
+                <div class="mandal-table" id="final-mandal"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToStep2()">← 수정</button>
+                <button class="btn btn-primary">이미지 저장</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

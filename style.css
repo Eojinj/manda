@@ -1,0 +1,283 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffe5ec;
+    font-family: Pretendard, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+h1 { color: white; }
+
+.step-indicator {
+    display: flex;
+    gap: 10px;
+}
+
+.step {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.3);
+    color: white;
+}
+
+.step.active {
+    background: rgba(255,255,255,0.6);
+}
+
+.content {
+    flex: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* 공통 step */
+.step-view {
+    display: none;
+    height: 100%;
+}
+
+.step-view.active {
+    display: flex;
+}
+
+/* STEP 1 */
+#step1 {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* STEP 2 */
+.detail-view {
+    flex-direction: row;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.detail-left {
+    width: 260px;
+    flex-shrink: 0; 
+}
+
+.detail-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+/* STEP 3 */
+.result-view {
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 스크롤 ❌ */
+.mandal-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;   /* ← 스크롤 제거 */
+}
+
+/* 표를 화면 안에 강제로 맞춤 */
+.mandal-table {
+    width: min(80vw, 60vh);
+    height: min(80vw, 60vh);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+/* 만다라 내부 */
+.mandal-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #ffd1dc;
+    border: 2px solid #ff9a9e;
+    padding: 2px;
+}
+
+.mandal-cell {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    aspect-ratio: 1;
+}
+
+.mandal-cell.core {
+    background: #ff9a9e;
+    color: white;
+    font-weight: 700;
+}
+
+.mandal-cell.topic {
+    background: #fff0f5;
+    font-weight: 600;
+    color: #ff6b9d;
+}
+
+/* 공통 */
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 500px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 2px solid #ff9a9e;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell.center {
+    background: #ff9a9e;
+    border: none;
+}
+
+.cell input {
+    border: none;
+    background: transparent;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.btn {
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #ff9a9e;
+    color: white;
+}
+
+.btn-secondary {
+    background: white;
+    border: 2px solid #ff9a9e;
+    color: #ff9a9e;
+}
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-btn {
+    padding: 12px 16px;
+    border: 2px solid #ff9a9e;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.topic-btn:hover {
+    background: #fff0f5;
+}
+
+.topic-btn.active {
+    background: #ff9a9e;
+    color: white;
+}
+/* STEP 2 레이아웃 수정 */
+.detail-view {
+    flex-direction: row;
+    gap: 30px;
+    align-items: flex-start !important;
+}
+
+.detail-left {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.detail-left h2 {
+    color: #ff9a9e;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.detail-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start !important;
+    min-width: 0;
+}
+
+/* 주제 목록 스타일 */
+.topic-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: topic-counter;
+}
+
+.topic-item {
+    padding: 8px 0;
+    cursor: pointer;
+    font-size: 14px;
+    counter-increment: topic-counter;
+}
+
+.topic-item::before {
+    content: counter(topic-counter) ". ";
+    font-weight: 600;
+    color: #ff9a9e;
+}
+
+.topic-item.active {
+    color: #ff9a9e;
+    font-weight: 600;
+}
